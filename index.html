@@ -104,9 +104,9 @@
       box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
     }
 
-    /* Main Container */
+    /* Main Container - Widened for better PDF readability */
     main {
-      max-width: 1050px;
+      max-width: 1240px;
       margin: 26px auto 60px;
       padding: 0 18px;
     }
@@ -226,27 +226,41 @@
     }
     .choice-btn:hover { background: var(--primary-light); color: white; }
 
-    /* Pisa Simulator & PDF */
+    /* Pisa Full-Width PDF & Simulator Layout */
     .pisa-layout {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
     }
-    @media (max-width: 820px) { .pisa-layout { grid-template-columns: 1fr; } }
-
-    .slider-group { margin: 14px 0; }
-    .slider-group label { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.92rem; }
-    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
 
     .pdf-wrapper {
       width: 100%;
-      height: 520px;
+      height: 750px;
       border: 2px solid var(--border);
       border-radius: 10px;
       overflow: hidden;
       background: #e2e8f0;
     }
-    .pdf-wrapper iframe { width: 100%; height: 100%; border: none; }
+    .pdf-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .pisa-sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .pisa-sim-grid { grid-template-columns: 1fr; }
+      .pdf-wrapper { height: 550px; }
+    }
+
+    .slider-group { margin: 14px 0; }
+    .slider-group label { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.92rem; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
 
     /* Response Sheet Form */
     .question-block {
@@ -455,19 +469,19 @@
     <section id="tab-pisa" class="section-panel">
       <div class="card">
         <h2>🏛️ Case Study: Stabilizing the Leaning Tower of Pisa</h2>
-        <p>Read the case study PDF below (or use the interactive stability simulator beside it) to investigate why a strong marble tower became dangerously unstable—and how engineers rescued it without ruining its famous tilt.</p>
+        <p>Read the case study PDF below, then test the interactive stability simulator underneath to investigate why a strong marble tower became dangerously unstable—and how engineers rescued it without ruining its famous tilt.</p>
 
         <div class="pisa-layout">
           <div>
-            <h3>📄 Case Study Reading (PDF)</h3>
+            <h3>📄 Case Study Reading (Full-Width PDF)</h3>
             <div class="pdf-wrapper">
-              <iframe src="Leaning_Tower_of_Pisa.pdf" title="Stabilizing the Tower of Pisa Reading"></iframe>
+              <iframe src="Leaning_Tower_of_Pisa.pdf#view=FitH" title="Stabilizing the Tower of Pisa Reading"></iframe>
             </div>
-            <p style="font-size:0.85rem; color:var(--muted); margin-top:8px;">
-              <em>Can't see the PDF viewer above? Open the reading summary directly below.</em>
+            <p style="font-size:0.88rem; color:var(--muted); margin-top:8px;">
+              <em>Tip: Use the controls at the top of the PDF viewer to zoom in/out or <a href="Leaning_Tower_of_Pisa.pdf" target="_blank" style="color:var(--primary); font-weight:600;">open the PDF in a new tab</a>.</em>
             </p>
             <details class="mini-box" style="margin-top:10px;">
-              <summary style="cursor:pointer; font-weight:700; color:var(--primary);">📖 Click to Expand Reading Overview</summary>
+              <summary style="cursor:pointer; font-weight:700; color:var(--primary);">📖 Can't see the PDF? Click to Expand Reading Overview</summary>
               <ul style="padding-left:18px; margin-bottom:0;">
                 <li><strong>Building the Tower:</strong> Begun in 1173 out of heavy white marble with thick 4 m base walls. After a war pause at storey 3, builders noticed a southward lean and tried curving the next floors slightly opposite the tilt.</li>
                 <li><strong>Completing the Tower:</strong> Finished around 1350 (8 storeys, ~55.9 m tall) after multiple delays. Its lean measured ~1.5 m at completion and steadily grew over centuries to over 5 m by the late 1990s.</li>
@@ -477,60 +491,64 @@
             </details>
           </div>
 
-          <div>
+          <div style="border-top: 2px solid #e2e8f0; padding-top: 20px;">
             <h3>🎛️ Interactive Center-of-Gravity &amp; Soil Simulator</h3>
-            <p style="font-size:0.92rem;">Adjust the sliders to see how soil settlement, counterweights, and north-side soil extraction shift the tower's <strong>Centre of Gravity (CoG)</strong> plumb line relative to its base of support:</p>
+            <p style="font-size:0.94rem;">Adjust the sliders to see how soil settlement, counterweights, and north-side soil extraction shift the tower's <strong>Centre of Gravity (CoG)</strong> plumb line relative to its base of support:</p>
 
-            <div class="sim-stage" style="padding:14px;">
-              <svg id="pisa-svg" viewBox="0 0 360 250" width="100%" height="235">
-                <!-- Ground & Clay Layer -->
-                <rect x="0" y="205" width="360" height="25" fill="#d6b88d" />
-                <text x="10" y="221" font-size="10" fill="#451a03" font-weight="bold">Soft Shifting Sand (0–10m)</text>
-                <rect x="0" y="230" width="360" height="20" fill="#78716c" />
-                <text x="10" y="244" font-size="10" fill="#f5f5f4" font-weight="bold">Solid Clay Layer (10m+ deep)</text>
+            <div class="pisa-sim-grid">
+              <div class="sim-stage" style="padding:14px;">
+                <svg id="pisa-svg" viewBox="0 0 360 250" width="100%" height="245">
+                  <!-- Ground & Clay Layer -->
+                  <rect x="0" y="205" width="360" height="25" fill="#d6b88d" />
+                  <text x="10" y="221" font-size="10" fill="#451a03" font-weight="bold">Soft Shifting Sand (0–10m)</text>
+                  <rect x="0" y="230" width="360" height="20" fill="#78716c" />
+                  <text x="10" y="244" font-size="10" fill="#f5f5f4" font-weight="bold">Solid Clay Layer (10m+ deep)</text>
 
-                <!-- Base of support marker -->
-                <line x1="135" y1="205" x2="225" y2="205" stroke="#22c55e" stroke-width="5" />
-                <text x="180" y="198" text-anchor="middle" font-size="9" fill="#86efac">Base of Support</text>
+                  <!-- Base of support marker -->
+                  <line x1="135" y1="205" x2="225" y2="205" stroke="#22c55e" stroke-width="5" />
+                  <text x="180" y="198" text-anchor="middle" font-size="9" fill="#86efac">Base of Support</text>
 
-                <!-- Tower Group -->
-                <g id="tower-group" transform="rotate(5.5, 180, 205)">
-                  <rect x="148" y="45" width="64" height="160" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
-                  <!-- Storeys -->
-                  <line x1="148" y1="70" x2="212" y2="70" stroke="#94a3b8" />
-                  <line x1="148" y1="95" x2="212" y2="95" stroke="#94a3b8" />
-                  <line x1="148" y1="120" x2="212" y2="120" stroke="#94a3b8" />
-                  <line x1="148" y1="145" x2="212" y2="145" stroke="#94a3b8" />
-                  <line x1="148" y1="170" x2="212" y2="170" stroke="#94a3b8" />
-                  <!-- Bell Chamber -->
-                  <rect x="158" y="25" width="44" height="20" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
-                  <!-- Lead Weights on North (Left) side -->
-                  <rect id="lead-block" x="132" y="185" width="16" height="20" fill="#475569" opacity="0" />
-                  <!-- Centre of Gravity Dot -->
-                  <circle cx="180" cy="135" r="6" fill="#ef4444" stroke="white" stroke-width="2"/>
-                </g>
+                  <!-- Tower Group -->
+                  <g id="tower-group" transform="rotate(5.5, 180, 205)">
+                    <rect x="148" y="45" width="64" height="160" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+                    <!-- Storeys -->
+                    <line x1="148" y1="70" x2="212" y2="70" stroke="#94a3b8" />
+                    <line x1="148" y1="95" x2="212" y2="95" stroke="#94a3b8" />
+                    <line x1="148" y1="120" x2="212" y2="120" stroke="#94a3b8" />
+                    <line x1="148" y1="145" x2="212" y2="145" stroke="#94a3b8" />
+                    <line x1="148" y1="170" x2="212" y2="170" stroke="#94a3b8" />
+                    <!-- Bell Chamber -->
+                    <rect x="158" y="25" width="44" height="20" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+                    <!-- Lead Weights on North (Left) side -->
+                    <rect id="lead-block" x="132" y="185" width="16" height="20" fill="#475569" opacity="0" />
+                    <!-- Centre of Gravity Dot -->
+                    <circle cx="180" cy="135" r="6" fill="#ef4444" stroke="white" stroke-width="2"/>
+                  </g>
 
-                <!-- Vertical Gravity Plumb Line -->
-                <line id="plumb-line" x1="187" y1="135" x2="187" y2="205" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4,3" />
-                <text id="cog-label" x="240" y="135" font-size="11" fill="#fca5a5" font-weight="bold">CoG Plumb Line</text>
-              </svg>
-            </div>
+                  <!-- Vertical Gravity Plumb Line -->
+                  <line id="plumb-line" x1="187" y1="135" x2="187" y2="205" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4,3" />
+                  <text id="cog-label" x="240" y="135" font-size="11" fill="#fca5a5" font-weight="bold">CoG Plumb Line</text>
+                </svg>
+              </div>
 
-            <div class="slider-group">
-              <label><span>1. Soil Shifting (Tilt Angle)</span> <span id="tilt-val">5.5°</span></label>
-              <input type="range" id="tilt-slider" min="0" max="14" step="0.5" value="5.5" oninput="updatePisa()" />
-            </div>
-            <div class="slider-group">
-              <label><span>2. North-Side Lead Counterweights</span> <span id="weight-val">0 tonnes</span></label>
-              <input type="range" id="weight-slider" min="0" max="900" step="100" value="0" oninput="updatePisa()" />
-            </div>
-            <div class="slider-group">
-              <label><span>3. North-Side Soil Extraction</span> <span id="soil-val">0%</span></label>
-              <input type="range" id="soil-slider" min="0" max="100" step="10" value="0" oninput="updatePisa()" />
-            </div>
+              <div>
+                <div class="slider-group">
+                  <label><span>1. Soil Shifting (Tilt Angle)</span> <span id="tilt-val">5.5°</span></label>
+                  <input type="range" id="tilt-slider" min="0" max="14" step="0.5" value="5.5" oninput="updatePisa()" />
+                </div>
+                <div class="slider-group">
+                  <label><span>2. North-Side Lead Counterweights</span> <span id="weight-val">0 tonnes</span></label>
+                  <input type="range" id="weight-slider" min="0" max="900" step="100" value="0" oninput="updatePisa()" />
+                </div>
+                <div class="slider-group">
+                  <label><span>3. North-Side Soil Extraction</span> <span id="soil-val">0%</span></label>
+                  <input type="range" id="soil-slider" min="0" max="100" step="10" value="0" oninput="updatePisa()" />
+                </div>
 
-            <div id="pisa-status" class="mini-box amber" style="margin-top:10px; font-weight:600;">
-              Status: Leaning noticeably! The Centre of Gravity is shifting toward the southern edge of the base.
+                <div id="pisa-status" class="mini-box amber" style="margin-top:14px; font-weight:600;">
+                  Status: Leaning noticeably! The Centre of Gravity is shifting toward the southern edge of the base.
+                </div>
+              </div>
             </div>
           </div>
         </div>
