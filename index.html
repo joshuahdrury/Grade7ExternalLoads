@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Structural Engineering Mission | Supply Day Lab</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --accent: #f59e0b;
+      --accent-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #059669;
+      --success-soft: #d1fae5;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Top Supply Teacher Alert Banner */
+    .supply-banner {
+      background: linear-gradient(90deg, #991b1b, #dc2626);
+      color: #fff;
+      padding: 12px 20px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.96rem;
+      letter-spacing: 0.2px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .supply-banner span {
+      background: #fef08a;
+      color: #713f12;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 8px;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+
+    /* Hero Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+      color: white;
+      padding: 36px 20px 28px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+    }
+    header p {
+      margin: 0 auto;
+      max-width: 720px;
+      color: #dbeafe;
+      font-size: 1.05rem;
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      background: var(--surface);
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .tab-btn {
+      border: 2px solid transparent;
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { background: #dbeafe; }
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1050px;
+      margin: 26px auto 60px;
+      padding: 0 18px;
+    }
+
+    .section-panel { display: none; animation: fadeIn 0.25s ease; }
+    .section-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+    }
+    .card h2 {
+      margin-top: 0;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.4rem;
+    }
+    .card h3 { color: #0f172a; margin-bottom: 8px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .mini-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid var(--primary-light);
+      border-radius: 10px;
+      padding: 15px;
+    }
+    .mini-box.amber { border-left-color: var(--accent); background: #fffbeb; }
+    .mini-box.green { border-left-color: var(--success); background: #ecfdf5; }
+    .mini-box.red { border-left-color: var(--danger); background: #fef2f2; }
+
+    /* Interactive Force Lab */
+    .force-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .force-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: white;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .force-btn:hover { border-color: var(--primary-light); background: #eff6ff; }
+    .force-btn.selected {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .sim-stage {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 20px;
+      color: white;
+      text-align: center;
+    }
+    .sim-caption {
+      margin-top: 12px;
+      background: rgba(255,255,255,0.08);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      color: #e2e8f0;
+    }
+
+    /* Load Sorter Game */
+    .game-prompt {
+      background: #eff6ff;
+      border: 2px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .game-prompt .scenario {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 8px 0 14px;
+    }
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .choice-btn {
+      background: white;
+      border: 2px solid var(--primary-light);
+      color: var(--primary);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .choice-btn:hover { background: var(--primary-light); color: white; }
+
+    /* Pisa Simulator & PDF */
+    .pisa-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+    }
+    @media (max-width: 820px) { .pisa-layout { grid-template-columns: 1fr; } }
+
+    .slider-group { margin: 14px 0; }
+    .slider-group label { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.92rem; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+
+    .pdf-wrapper {
+      width: 100%;
+      height: 520px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #e2e8f0;
+    }
+    .pdf-wrapper iframe { width: 100%; height: 100%; border: none; }
+
+    /* Response Sheet Form */
+    .question-block {
+      margin-bottom: 18px;
+      padding: 16px;
+      background: #f8fafc;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+    }
+    .question-block label {
+      display: block;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .question-block p.hint {
+      margin: 0 0 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    textarea {
+      width: 100%;
+      min-height: 82px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1.5px solid #94a3b8;
+      font-family: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+    }
+    textarea:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-secondary {
+      background: var(--success);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #047857; }
+
+    /* Quiz */
+    .quiz-q {
+      padding: 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .quiz-q:last-child { border-bottom: none; }
+    .quiz-opt {
+      display: block;
+      margin: 6px 0;
+      padding: 8px 12px;
+      background: #f8fafc;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid #e2e8f0;
+    }
+    .quiz-opt:hover { background: #eff6ff; }
+    .feedback-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .ok { background: var(--success-soft); color: #065f46; }
+    .bad { background: var(--danger-soft); color: #991b1b; }
+
+    @media print {
+      .supply-banner, .nav-bar, .action-bar, .no-print { display: none !important; }
+      .section-panel { display: block !important; }
+      #tab-forces, #tab-loads, #tab-pisa, #tab-quiz { display: none !important; }
+      #tab-responses { display: block !important; }
+      body { background: white; }
+      .card { box-shadow: none; border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="supply-banner">
+    <span>Supply Teacher Notice</span>
+    Pause the Beam Experiment &amp; Lab Report today! Complete the 4 interactive missions below instead.
+  </div>
+
+  <header>
+    <h1>🏗️ Structural Engineering: Loads, Forces &amp; Stability</h1>
+    <p>Welcome! While your teacher is away, work through the interactive labs, explore the Leaning Tower of Pisa engineering case study, and complete your digital response sheet.</p>
+  </header>
+
+  <nav class="nav-bar">
+    <button class="tab-btn active" onclick="switchTab('tab-forces', this)">1. Internal Forces Lab</button>
+    <button class="tab-btn" onclick="switchTab('tab-loads', this)">2. Loads &amp; Challenge</button>
+    <button class="tab-btn" onclick="switchTab('tab-pisa', this)">3. Tower of Pisa Case Study</button>
+    <button class="tab-btn" onclick="switchTab('tab-responses', this)">4. Pisa Response Sheet</button>
+    <button class="tab-btn" onclick="switchTab('tab-quiz', this)">5. Exit Check Quiz</button>
+  </nav>
+
+  <main>
+    <!-- TAB 1: INTERNAL FORCES -->
+    <section id="tab-forces" class="section-panel active">
+      <div class="card">
+        <h2>⚡ Interactive Internal Forces Simulator</h2>
+        <p>External forces (like gravity or wind) act on a structure from the outside. In response, <strong>internal forces</strong> act inside the structural materials themselves. Click each force below to test how a structural member reacts:</p>
+
+        <div class="force-controls">
+          <button class="force-btn selected" onclick="setForce('neutral', this)">Resting State</button>
+          <button class="force-btn" onclick="setForce('compression', this)">Compression (Push)</button>
+          <button class="force-btn" onclick="setForce('tension', this)">Tension (Pull)</button>
+          <button class="force-btn" onclick="setForce('torsion', this)">Torsion (Twist)</button>
+          <button class="force-btn" onclick="setForce('shear', this)">Shear (Slide/Tear)</button>
+          <button class="force-btn" onclick="setForce('bending', this)">Bending (Combo!)</button>
+        </div>
+
+        <div class="sim-stage">
+          <svg id="force-svg" viewBox="0 0 600 190" width="100%" height="190" aria-label="Interactive Force Diagram">
+            <!-- Dynamically updated via JS -->
+          </svg>
+          <div class="sim-caption" id="force-desc">
+            Select a force button above to apply stress to the structural beam and see where internal forces concentrate.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📘 Quick Reference: The 4 Core Internal Forces</h2>
+        <div class="grid-4">
+          <div class="mini-box">
+            <h3>Compression</h3>
+            <p>A pushing or squeezing force that presses particles closer together. <em>Example:</em> Stone columns supporting a heavy roof.</p>
+          </div>
+          <div class="mini-box amber">
+            <h3>Tension</h3>
+            <p>A pulling or stretching force that tries to lengthen a material. <em>Example:</em> Steel suspension bridge cables or a tug-of-war rope.</p>
+          </div>
+          <div class="mini-box green">
+            <h3>Torsion</h3>
+            <p>A twisting force created when opposite ends turn in different directions. <em>Example:</em> Wringing out a wet towel or spinning a driveshaft.</p>
+          </div>
+          <div class="mini-box red">
+            <h3>Shear</h3>
+            <p>Forces pushing in opposite parallel directions, causing layers to slide past each other. <em>Example:</em> Scissors cutting paper or wind shearing rivets.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EXTERNAL LOADS & MINI-GAME -->
+    <section id="tab-loads" class="section-panel">
+      <div class="card">
+        <h2>⚖️ Understanding Structural Loads</h2>
+        <p>Engineers design structures to withstand two main categories of loads—plus unpredictable environmental forces:</p>
+        <div class="grid-2">
+          <div class="mini-box">
+            <h3>1. Static Loads (Dead + Live)</h3>
+            <ul>
+              <li><strong>Dead Load:</strong> The permanent weight of the structure itself (bricks, steel beams, concrete foundation, roof tiles). It never moves.</li>
+              <li><strong>Live Load:</strong> Changing or movable weight the structure supports (students walking in a hallway, desks, parked cars, furniture).</li>
+            </ul>
+          </div>
+          <div class="mini-box amber">
+            <h3>2. Dynamic / Environmental Loads</h3>
+            <ul>
+              <li>Forces that change rapidly in speed, direction, or strength over time.</li>
+              <li><em>Examples:</em> Heavy wet snow accumulating on a roof, strong wind gusts pushing a skyscraper, earthquake tremors, or rushing floodwater.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🎮 Load Classifier Challenge</h2>
+        <p>Test your engineering instincts! Classify each real-world scenario below. Score: <strong id="load-score">0</strong> / <strong id="load-total">0</strong></p>
+        <div class="game-prompt">
+          <div style="font-size:0.85rem; text-transform:uppercase; color:#1e40af; font-weight:700;">Scenario</div>
+          <div class="scenario" id="load-scenario">Loading scenario...</div>
+          <div class="choice-row">
+            <button class="choice-btn" onclick="checkLoad('Dead Load')">Dead Load</button>
+            <button class="choice-btn" onclick="checkLoad('Live Load')">Live Load</button>
+            <button class="choice-btn" onclick="checkLoad('Dynamic / Environmental Load')">Dynamic / Environmental Load</button>
+          </div>
+          <div id="load-feedback" style="margin-top:14px; font-weight:600;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LEANING TOWER OF PISA CASE STUDY -->
+    <section id="tab-pisa" class="section-panel">
+      <div class="card">
+        <h2>🏛️ Case Study: Stabilizing the Leaning Tower of Pisa</h2>
+        <p>Read the case study PDF below (or use the interactive stability simulator beside it) to investigate why a strong marble tower became dangerously unstable—and how engineers rescued it without ruining its famous tilt.</p>
+
+        <div class="pisa-layout">
+          <div>
+            <h3>📄 Case Study Reading (PDF)</h3>
+            <div class="pdf-wrapper">
+              <iframe src="Leaning_Tower_of_Pisa.pdf" title="Stabilizing the Tower of Pisa Reading"></iframe>
+            </div>
+            <p style="font-size:0.85rem; color:var(--muted); margin-top:8px;">
+              <em>Can't see the PDF viewer above? Open the reading summary directly below.</em>
+            </p>
+            <details class="mini-box" style="margin-top:10px;">
+              <summary style="cursor:pointer; font-weight:700; color:var(--primary);">📖 Click to Expand Reading Overview</summary>
+              <ul style="padding-left:18px; margin-bottom:0;">
+                <li><strong>Building the Tower:</strong> Begun in 1173 out of heavy white marble with thick 4 m base walls. After a war pause at storey 3, builders noticed a southward lean and tried curving the next floors slightly opposite the tilt.</li>
+                <li><strong>Completing the Tower:</strong> Finished around 1350 (8 storeys, ~55.9 m tall) after multiple delays. Its lean measured ~1.5 m at completion and steadily grew over centuries to over 5 m by the late 1990s.</li>
+                <li><strong>Why the Tower Leans:</strong> Soft, shifting sandy soil sits beneath a shallow 3 m foundation, while firmer clay lies 10 m down. As the tilt increases, the tower's <em>centre of gravity</em> shifts closer to the edge of its base.</li>
+                <li><strong>Reducing the Lean:</strong> Past fixes (like injecting concrete in 1934 or freezing soil in 1995) worsened the tilt. In 1999–2000, engineers anchored cables, stacked heavy lead counterweights on the north side, and carefully drilled out small pockets of soil beneath the north foundation to gently pull the lean back by ~0.4 m.</li>
+              </ul>
+            </details>
+          </div>
+
+          <div>
+            <h3>🎛️ Interactive Center-of-Gravity &amp; Soil Simulator</h3>
+            <p style="font-size:0.92rem;">Adjust the sliders to see how soil settlement, counterweights, and north-side soil extraction shift the tower's <strong>Centre of Gravity (CoG)</strong> plumb line relative to its base of support:</p>
+
+            <div class="sim-stage" style="padding:14px;">
+              <svg id="pisa-svg" viewBox="0 0 360 250" width="100%" height="235">
+                <!-- Ground & Clay Layer -->
+                <rect x="0" y="205" width="360" height="25" fill="#d6b88d" />
+                <text x="10" y="221" font-size="10" fill="#451a03" font-weight="bold">Soft Shifting Sand (0–10m)</text>
+                <rect x="0" y="230" width="360" height="20" fill="#78716c" />
+                <text x="10" y="244" font-size="10" fill="#f5f5f4" font-weight="bold">Solid Clay Layer (10m+ deep)</text>
+
+                <!-- Base of support marker -->
+                <line x1="135" y1="205" x2="225" y2="205" stroke="#22c55e" stroke-width="5" />
+                <text x="180" y="198" text-anchor="middle" font-size="9" fill="#86efac">Base of Support</text>
+
+                <!-- Tower Group -->
+                <g id="tower-group" transform="rotate(5.5, 180, 205)">
+                  <rect x="148" y="45" width="64" height="160" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+                  <!-- Storeys -->
+                  <line x1="148" y1="70" x2="212" y2="70" stroke="#94a3b8" />
+                  <line x1="148" y1="95" x2="212" y2="95" stroke="#94a3b8" />
+                  <line x1="148" y1="120" x2="212" y2="120" stroke="#94a3b8" />
+                  <line x1="148" y1="145" x2="212" y2="145" stroke="#94a3b8" />
+                  <line x1="148" y1="170" x2="212" y2="170" stroke="#94a3b8" />
+                  <!-- Bell Chamber -->
+                  <rect x="158" y="25" width="44" height="20" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+                  <!-- Lead Weights on North (Left) side -->
+                  <rect id="lead-block" x="132" y="185" width="16" height="20" fill="#475569" opacity="0" />
+                  <!-- Centre of Gravity Dot -->
+                  <circle cx="180" cy="135" r="6" fill="#ef4444" stroke="white" stroke-width="2"/>
+                </g>
+
+                <!-- Vertical Gravity Plumb Line -->
+                <line id="plumb-line" x1="187" y1="135" x2="187" y2="205" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4,3" />
+                <text id="cog-label" x="240" y="135" font-size="11" fill="#fca5a5" font-weight="bold">CoG Plumb Line</text>
+              </svg>
+            </div>
+
+            <div class="slider-group">
+              <label><span>1. Soil Shifting (Tilt Angle)</span> <span id="tilt-val">5.5°</span></label>
+              <input type="range" id="tilt-slider" min="0" max="14" step="0.5" value="5.5" oninput="updatePisa()" />
+            </div>
+            <div class="slider-group">
+              <label><span>2. North-Side Lead Counterweights</span> <span id="weight-val">0 tonnes</span></label>
+              <input type="range" id="weight-slider" min="0" max="900" step="100" value="0" oninput="updatePisa()" />
+            </div>
+            <div class="slider-group">
+              <label><span>3. North-Side Soil Extraction</span> <span id="soil-val">0%</span></label>
+              <input type="range" id="soil-slider" min="0" max="100" step="10" value="0" oninput="updatePisa()" />
+            </div>
+
+            <div id="pisa-status" class="mini-box amber" style="margin-top:10px; font-weight:600;">
+              Status: Leaning noticeably! The Centre of Gravity is shifting toward the southern edge of the base.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: RESPONSE SHEET (MATCHING GOOGLE DOC HEADINGS) -->
+    <section id="tab-responses" class="section-panel">
+      <div class="card">
+        <h2>📝 Stabilizing the Tower of Pisa — Response Sheet</h2>
+        <p>Complete each section below using evidence from the reading and simulator. When finished, click <strong>Copy All Answers</strong> to paste straight into your Google Doc, or click <strong>Print / Save PDF</strong> to hand in to the supply teacher.</p>
+
+        <div class="question-block">
+          <label for="student-name">Student Name &amp; Class Period</label>
+          <input type="text" id="student-name" placeholder="Enter your full name..." style="width:100%; padding:9px; border-radius:8px; border:1.5px solid #94a3b8;" />
+        </div>
+
+        <div class="question-block">
+          <label for="q-building">1. Building the Tower</label>
+          <p class="hint">When builders noticed the tower leaning after the war pause, they tried curving the upper floors in the opposite direction. Why did that fail to fix the problem, and what could they have done differently?</p>
+          <textarea id="q-building" placeholder="Type your response for 'Building the Tower'..."></textarea>
+        </div>
+
+        <div class="question-block">
+          <label for="q-completing">2. Completing the Tower</label>
+          <p class="hint">How did the lean change from when the tower was finished in 1350 to the late 1990s? Explain what happens to a structure's centre of gravity and stability as its lean increases, and why officials closed the tower to visitors in 1990.</p>
+          <textarea id="q-completing" placeholder="Type your response for 'Completing the Tower'..."></textarea>
+        </div>
+
+        <div class="question-block">
+          <label for="q-why">3. Why the Tower Leans</label>
+          <p class="hint">Explain the role of the ground layers beneath Pisa in causing the lean. If engineers magically pushed the tower completely upright without changing its foundation, would it stay straight? Why or why not?</p>
+          <textarea id="q-why" placeholder="Type your response for 'Why the Tower Leans'..."></textarea>
+        </div>
+
+        <div class="question-block">
+          <label for="q-reducing">4. Reducing the Lean</label>
+          <p class="hint">How does carefully removing soil from beneath the <em>north</em> side (opposite the lean) help stabilize the tower? Also, why did engineers only reduce the tilt slightly rather than making it 100% vertical?</p>
+          <textarea id="q-reducing" placeholder="Type your response for 'Reducing the Lean'..."></textarea>
+        </div>
+
+        <div class="question-block">
+          <label for="q-materials">5. Bonus Structural Design Connection (Materials &amp; Base)</label>
+          <p class="hint">Why did using thicker stones near the bottom help keep the tower from toppling sooner? If long-term durability mattered less, what lighter building materials could have made the tower more stable?</p>
+          <textarea id="q-materials" placeholder="Type your response for structural stability & materials..."></textarea>
+        </div>
+
+        <div class="action-bar">
+          <button class="btn-primary" onclick="copyResponses()">📋 Copy All Answers for Google Doc</button>
+          <button class="btn-secondary" onclick="window.print()">🖨️ Print / Save as PDF</button>
+        </div>
+        <div id="copy-confirm" style="margin-top:10px; font-weight:700; color:var(--success);"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: EXIT CHECK QUIZ -->
+    <section id="tab-quiz" class="section-panel">
+      <div class="card">
+        <h2>✅ Supply Day Exit Check</h2>
+        <p>Check your understanding before the bell rings!</p>
+
+        <div class="quiz-q">
+          <strong>1. When a heavy truck drives across a bridge, the weight of the truck is classified as a:</strong>
+          <label class="quiz-opt"><input type="radio" name="qz1" value="a"> Dead load</label>
+          <label class="quiz-opt"><input type="radio" name="qz1" value="b"> Live load</label>
+          <label class="quiz-opt"><input type="radio" name="qz1" value="c"> Internal torsion force</label>
+          <div id="fb-qz1"></div>
+        </div>
+
+        <div class="quiz-q">
+          <strong>2. When a horizontal beam bends downward in the middle under a heavy load, what happens inside it?</strong>
+          <label class="quiz-opt"><input type="radio" name="qz2" value="a"> The top is under compression and the bottom is under tension</label>
+          <label class="quiz-opt"><input type="radio" name="qz2" value="b"> The entire beam experiences only shear</label>
+          <label class="quiz-opt"><input type="radio" name="qz2" value="c"> Both top and bottom are under torsion</label>
+          <div id="fb-qz2"></div>
+        </div>
+
+        <div class="quiz-q">
+          <strong>3. What makes the Leaning Tower of Pisa "strong" yet "unstable"?</strong>
+          <label class="quiz-opt"><input type="radio" name="qz3" value="a"> Its marble walls resist breaking (strong), but shifting soil moves its centre of gravity near the edge of its base (unstable)</label>
+          <label class="quiz-opt"><input type="radio" name="qz3" value="b"> Marble is too lightweight to resist wind</label>
+          <label class="quiz-opt"><input type="radio" name="qz3" value="c"> Its foundation goes 10 metres deep into solid clay</label>
+          <div id="fb-qz3"></div>
+        </div>
+
+        <div class="quiz-q">
+          <strong>4. Building the base of a tower wider and heavier than the top improves stability because it:</strong>
+          <label class="quiz-opt"><input type="radio" name="qz4" value="a"> Raises the centre of gravity higher into the air</label>
+          <label class="quiz-opt"><input type="radio" name="qz4" value="b"> Lowers the centre of gravity and widens the base of support</label>
+          <label class="quiz-opt"><input type="radio" name="qz4" value="c"> Eliminates dead loads completely</label>
+          <div id="fb-qz4"></div>
+        </div>
+
+        <button class="btn-primary" style="margin-top:14px;" onclick="gradeQuiz()">Check My Answers</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Navigation Tabs
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // Internal Forces SVG Simulator
+    const forceStates = {
+      neutral: {
+        desc: "<strong>Resting State:</strong> Internal particles are balanced. No major external stress is distorting the beam.",
+        svg: `
+          <rect x="150" y="65" width="300" height="60" rx="8" fill="#3b82f6" stroke="#93c5fd" stroke-width="3"/>
+          <text x="300" y="100" text-anchor="middle" fill="white" font-weight="bold" font-size="16">BALANCED BEAM</text>
+        `
+      },
+      compression: {
+        desc: "<strong>Compression (Pushing/Squeezing):</strong> External forces push inward from both ends, squeezing particles tightly together and making the member shorter and thicker.",
+        svg: `
+          <rect x="190" y="55" width="220" height="80" rx="8" fill="#2563eb" stroke="#60a5fa" stroke-width="3"/>
+          <path d="M90 95 H175 M155 80 L178 95 L155 110" stroke="#facc15" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M510 95 H425 M445 80 L422 95 L445 110" stroke="#facc15" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <text x="300" y="100" text-anchor="middle" fill="white" font-weight="bold" font-size="15">COMPRESSED (SQUEEZED)</text>
+        `
+      },
+      tension: {
+        desc: "<strong>Tension (Pulling/Stretching):</strong> External forces pull outward on opposite ends, stretching particles apart and making the member longer and thinner.",
+        svg: `
+          <rect x="120" y="75" width="360" height="40" rx="8" fill="#f59e0b" stroke="#fde68a" stroke-width="3"/>
+          <path d="M110 95 H40 M60 80 L37 95 L60 110" stroke="#38bdf8" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M490 95 H560 M540 80 L563 95 L540 110" stroke="#38bdf8" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <text x="300" y="100" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="15">TENSION (STRETCHED)</text>
+        `
+      },
+      torsion: {
+        desc: "<strong>Torsion (Twisting):</strong> Opposite ends rotate in opposite directions, creating spiral twisting stress throughout the structure.",
+        svg: `
+          <path d="M150 60 Q300 125 450 60 L450 130 Q300 65 150 130 Z" fill="#10b981" stroke="#6ee7b7" stroke-width="3"/>
+          <path d="M115 65 A30 30 0 1 0 115 125" stroke="#facc15" stroke-width="5" fill="none"/>
+          <polygon points="115,55 105,70 125,70" fill="#facc15"/>
+          <path d="M485 125 A30 30 0 1 0 485 65" stroke="#f43f5e" stroke-width="5" fill="none"/>
+          <polygon points="485,135 475,120 495,120" fill="#f43f5e"/>
+          <text x="300" y="165" text-anchor="middle" fill="#a7f3d0" font-weight="bold" font-size="14">TORSION (TWISTING)</text>
+        `
+      },
+      shear: {
+        desc: "<strong>Shear (Sliding/Tearing):</strong> Parallel forces push in opposite directions on adjacent sections, trying to slide or slice the material apart.",
+        svg: `
+          <rect x="160" y="45" width="140" height="60" rx="6" fill="#ef4444" stroke="#fca5a5" stroke-width="3"/>
+          <rect x="300" y="85" width="140" height="60" rx="6" fill="#dc2626" stroke="#fca5a5" stroke-width="3"/>
+          <line x1="300" y1="30" x2="300" y2="160" stroke="#facc15" stroke-width="3" stroke-dasharray="6,4"/>
+          <path d="M230 15 V38" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+          <path d="M370 175 V152" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+          <text x="300" y="182" text-anchor="middle" fill="#fecaca" font-weight="bold" font-size="14">SHEAR PLANE (SLIDING LAYERS)</text>
+        `
+      },
+      bending: {
+        desc: "<strong>Bending (Compression + Tension Together!):</strong> Pushing down on the middle squeezes the top surface (Compression) while stretching the bottom surface (Tension).",
+        svg: `
+          <path d="M140 60 Q300 125 460 60 L460 110 Q300 175 140 110 Z" fill="#6366f1" stroke="#a5b4fc" stroke-width="3"/>
+          <path d="M300 15 V65 M285 48 L300 68 L315 48" stroke="#facc15" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <text x="300" y="92" text-anchor="middle" fill="#fde047" font-weight="bold" font-size="12">TOP: COMPRESSION (Squeezed)</text>
+          <text x="300" y="132" text-anchor="middle" fill="#7dd3fc" font-weight="bold" font-size="12">BOTTOM: TENSION (Stretched)</text>
+        `
+      }
+    };
+
+    function setForce(key, btn) {
+      document.querySelectorAll('.force-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById('force-svg').innerHTML = forceStates[key].svg;
+      document.getElementById('force-desc').innerHTML = forceStates[key].desc;
+    }
+    setForce('neutral', document.querySelector('.force-btn'));
+
+    // Load Classifier Game
+    const loadQuestions = [
+      { text: "Heavy wet snow piling onto a gymnasium roof after a winter storm", ans: "Dynamic / Environmental Load", exp: "Weather forces like snow, wind, and earthquakes are dynamic/environmental loads." },
+      { text: "The concrete pillars, steel girders, and brick walls of your school building", ans: "Dead Load", exp: "The permanent weight of the structure's own building materials is its dead load." },
+      { text: "30 students and desks inside a second-floor classroom", ans: "Live Load", exp: "People, furniture, and movable objects are live loads." },
+      { text: "Strong 90 km/h wind gusts pushing against the side of the CN Tower", ans: "Dynamic / Environmental Load", exp: "Wind changes speed and direction rapidly, making it a dynamic/environmental load." },
+      { text: "Cars and transport trucks moving across the Burlington Skyway bridge", ans: "Live Load", exp: "Vehicles moving across a bridge are changing live loads." },
+      { text: "The solid white marble blocks making up the Leaning Tower of Pisa", ans: "Dead Load", exp: "The marble walls and foundation are the permanent dead load of the tower." }
+    ];
+    let loadIdx = 0, score = 0, total = 0;
+
+    function renderLoadQ() {
+      document.getElementById('load-scenario').textContent = loadQuestions[loadIdx].text;
+    }
+    function checkLoad(choice) {
+      const q = loadQuestions[loadIdx];
+      total++;
+      const fb = document.getElementById('load-feedback');
+      if (choice === q.ans) {
+        score++;
+        fb.innerHTML = `<span class="feedback-pill ok">✅ Correct! ${q.exp}</span>`;
+      } else {
+        fb.innerHTML = `<span class="feedback-pill bad">❌ Not quite — that's a ${q.ans}. ${q.exp}</span>`;
+      }
+      document.getElementById('load-score').textContent = score;
+      document.getElementById('load-total').textContent = total;
+      loadIdx = (loadIdx + 1) % loadQuestions.length;
+      setTimeout(renderLoadQ, 1800);
+    }
+    renderLoadQ();
+
+    // Leaning Tower of Pisa Interactive Simulator
+    function updatePisa() {
+      const rawTilt = parseFloat(document.getElementById('tilt-slider').value);
+      const weights = parseInt(document.getElementById('weight-slider').value, 10);
+      const soilPct = parseInt(document.getElementById('soil-slider').value, 10);
+
+      // Counterweights and north-side soil extraction reduce effective lean
+      const reduction = (weights / 900) * 1.6 + (soilPct / 100) * 3.8;
+      const effectiveTilt = Math.max(0, +(rawTilt - reduction).toFixed(1));
+
+      document.getElementById('tilt-val').textContent = effectiveTilt + "°";
+      document.getElementById('weight-val').textContent = weights + " tonnes";
+      document.getElementById('soil-val').textContent = soilPct + "%";
+
+      const tower = document.getElementById('tower-group');
+      tower.setAttribute('transform', `rotate(${effectiveTilt * 2.2}, 180, 205)`);
+
+      const lead = document.getElementById('lead-block');
+      lead.setAttribute('opacity', weights > 0 ? Math.min(1, 0.35 + weights / 1000) : 0);
+
+      // Update CoG Plumb line X position
+      const rad = (effectiveTilt * 2.2) * Math.PI / 180;
+      const cogX = 180 + Math.sin(rad) * 70;
+      const cogY = 205 - Math.cos(rad) * 70;
+      const plumb = document.getElementById('plumb-line');
+      plumb.setAttribute('x1', cogX);
+      plumb.setAttribute('y1', cogY);
+      plumb.setAttribute('x2', cogX);
+      plumb.setAttribute('y2', 205);
+
+      const status = document.getElementById('pisa-status');
+      if (effectiveTilt >= 9.5) {
+        status.className = "mini-box red";
+        status.textContent = "🚨 DANGER: Centre of Gravity has moved outside the base of support! The tower will topple!";
+      } else if (effectiveTilt >= 4.5) {
+        status.className = "mini-box amber";
+        status.textContent = "⚠️ WARNING: Leaning noticeably. Engineers must intervene before the CoG crosses the base edge.";
+      } else {
+        status.className = "mini-box green";
+        status.textContent = "✅ STABILIZED: The Centre of Gravity is safely well inside the base of support (while keeping its iconic tilt!).";
+      }
+    }
+    updatePisa();
+
+    // Auto-save & Copy Student Responses
+    const fields = ['student-name', 'q-building', 'q-completing', 'q-why', 'q-reducing', 'q-materials'];
+    fields.forEach(id => {
+      const el = document.getElementById(id);
+      const saved = localStorage.getItem('pisa_' + id);
+      if (saved) el.value = saved;
+      el.addEventListener('input', () => localStorage.setItem('pisa_' + id, el.value));
+    });
+
+    function copyResponses() {
+      const text = `Stabilizing the Tower of Pisa - Response Sheet
+Student: ${document.getElementById('student-name').value || '(Name not entered)'}
+
+Building the Tower:
+${document.getElementById('q-building').value}
+
+Completing the Tower:
+${document.getElementById('q-completing').value}
+
+Why the Tower Leans:
+${document.getElementById('q-why').value}
+
+Reducing the Lean:
+${document.getElementById('q-reducing').value}
+
+Structural Design Connection (Materials & Base):
+${document.getElementById('q-materials').value}`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById('copy-confirm').textContent = "✅ Copied! Open your Google Doc and press Ctrl+V (or Cmd+V) to paste your answers.";
+      });
+    }
+
+    // Exit Quiz Grader
+    function gradeQuiz() {
+      const answers = { qz1: 'b', qz2: 'a', qz3: 'a', qz4: 'b' };
+      Object.keys(answers).forEach(q => {
+        const picked = document.querySelector(`input[name="${q}"]:checked`);
+        const fb = document.getElementById('fb-' + q);
+        if (!picked) {
+          fb.innerHTML = `<span class="feedback-pill bad">Please select an option.</span>`;
+        } else if (picked.value === answers[q]) {
+          fb.innerHTML = `<span class="feedback-pill ok">✅ Correct!</span>`;
+        } else {
+          fb.innerHTML = `<span class="feedback-pill bad">❌ Try again! Review the tabs above for a clue.</span>`;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
